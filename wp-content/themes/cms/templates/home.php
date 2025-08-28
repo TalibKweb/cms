@@ -8,7 +8,7 @@ get_header();
 
 
 
-<!-- New Main Hero-Section -->
+<!-- New Main Hero Section -->
 <section>
     <div class="swiper banner-swiper">
         <div class="swiper-wrapper">
@@ -16,8 +16,8 @@ get_header();
             <?php if (have_rows('spotlight_slides')): ?>
                 <?php while (have_rows('spotlight_slides')): the_row(); ?>
                     <?php
-                    $spotlight_image   = get_sub_field('spotlight_image');
-                    $spotlight_video   = get_sub_field('spotlight_video');
+                    $spotlight_image = get_sub_field('spotlight_image');
+                    $spotlight_video = get_sub_field('spotlight_video');
                     ?>
 
                     <div class="swiper-slide hero-banner-slide homepage-banner">
@@ -200,7 +200,7 @@ get_header();
 
 
 <!-- Who-We-Serve-Section -->
-<section class="py-2 py-lg-5">
+<!-- <section class="py-2 py-lg-5">
     <div class="container py-5">
         <div class="row justify-content-between align-items-center">
 
@@ -267,8 +267,7 @@ get_header();
 
         </div>
     </div>
-</section>
-
+</section> -->
 
 
 
@@ -277,97 +276,100 @@ get_header();
     <div class="container py-5">
         <div class="row justify-content-between align-items-center">
             <div class="col-md-5 mb-4 mb-md-0">
-                <div class="position-relative rounded overflow-hidden mainDiv" id="Corporate"
-                    style="display: block;">
-                    <img src="<?php echo get_template_directory_uri(); ?>/images/Corporate-Section-Image.png" class="img-fluid rounded" alt="Corporate">
 
-                    <div class="position-absolute bottom-0 start-0 text-white p-4 w-100 d-none d-md-block">
-                        <h5>Corporate</h5>
-                        <p class="mb-0 mt-1">
-                            Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                        </p>
-                        <img src="<?php echo get_template_directory_uri(); ?>/images/Chevron_Right_Arrow.svg" class="arrow-icon mt-4" />
-                    </div>
-                </div>
+                <?php
+                $who_serve_posts_arr = [
+                    'post_type' => 'who_we_serve',
+                    'posts_per_page' => -1,
+                    'order_by' => 'date',
+                    'order' =>  'ASC',
+                ];
+                $who_serve_fetch_query = new WP_Query($who_serve_posts_arr);
 
-                <div class="position-relative rounded overflow-hidden mainDiv" id="Government">
-                    <img src="<?php echo get_template_directory_uri(); ?>/images/Corporate-Section-Image.png" class="img-fluid rounded" alt="Corporate">
+                if ($who_serve_fetch_query->have_posts()):
+                    while ($who_serve_fetch_query->have_posts()): $who_serve_fetch_query->the_post();
+                        $safe_title = sanitize_title(get_the_title());
+                ?>
+                        <div
+                            class="position-relative rounded overflow-hidden mainDiv" id="<?php echo $safe_title ?>">
+                            <img src="<?php echo the_post_thumbnail_url() ?>" class="img-fluid rounded" alt="<?php echo $safe_title ?>">
 
-                    <div class="position-absolute bottom-0 start-0 text-white p-4 w-100 d-none d-md-block">
-                        <h5>Government</h5>
-                        <p class="mb-0 mt-1">
-                            Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                        </p>
-                        <img src="<?php echo get_template_directory_uri(); ?>/images/Chevron_Right_Arrow.svg" class="arrow-icon mt-4" />
-                    </div>
-                </div>
+                            <div class="position-absolute bottom-0 start-0 text-white p-4 w-100 d-none d-md-block">
+                                <h5><?php echo the_title() ?></h5>
+                                <p class="mb-0 mt-1">
+                                    <?php echo the_excerpt() ?>
+                                </p>
+                                <a href="<?php echo the_permalink() ?>">
+                                    <img src="<?php echo get_template_directory_uri(); ?>/images/Chevron_Right_Arrow.svg" class="arrow-icon mt-4" />
+                                </a>
+                            </div>
+                        </div>
 
-                <div class="position-relative rounded overflow-hidden mainDiv" id="Banks">
-                    <img src="<?php echo get_template_directory_uri(); ?>/images/Corporate-Section-Image.png" class="img-fluid rounded" alt="Corporate">
+                    <?php
+                    endwhile;
+                    wp_reset_postdata(); // very important to reset!
+                else:
+                    ?>
 
-                    <div class="position-absolute bottom-0 start-0 text-white p-4 w-100 d-none d-md-block">
-                        <h5>Banks</h5>
-                        <p class="mb-0 mt-1">
-                            Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                        </p>
-                        <img src="<?php echo get_template_directory_uri(); ?>/images/Chevron_Right_Arrow.svg" class="arrow-icon mt-4" />
-                    </div>
-                </div>
+                <?php
+                endif;
+                ?>
 
-                <div class="position-relative rounded overflow-hidden mainDiv" id="Industries">
-                    <img src="<?php echo get_template_directory_uri(); ?>/images/Corporate-Section-Image.png" class="img-fluid rounded" alt="Corporate">
-
-                    <div class="position-absolute bottom-0 start-0 text-white p-4 w-100 d-none d-md-block">
-                        <h5>Industries</h5>
-                        <p class="mb-0 mt-1">
-                            Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                        </p>
-                        <img src="<?php echo get_template_directory_uri(); ?>/images/Chevron_Right_Arrow.svg" class="arrow-icon mt-4" />
-                    </div>
-                </div>
             </div>
 
             <div class="col-md-6 serve-section">
-                <h4 class="text-red fw-semibold mb-2 header-text">Who We Serve</h4>
-                <p class="text-black mb-4 subheader-text">Serving Businesses, Entrepreneurs & Visionaries Alike</p>
+
+                <?php if(get_field('who_we_serve_title')): ?>
+                    <h4 class="text-red fw-semibold mb-2 header-text"><?php echo the_field('who_we_serve_title') ?></h4>
+                <?php endif; ?>
+
+                <?php if(get_field('who_we_serve_desc')): ?>
+                    <p class="text-black mb-4 subheader-text"><?php echo the_field('who_we_serve_desc') ?></p>
+                <?php endif; ?>
 
                 <div class="d-flex flex-wrap gap-2 mb-4 tab-buttons-container">
-                    <div class="text-black tab-button gap-2 active" title="Corporate">
-                        <img class="serve-tab-image" src="<?php echo get_template_directory_uri(); ?>/images/Corporate_Icon.svg" />
-                        <p class="mb-0 mt-1">Corporate</p>
-                    </div>
-                    <div class="text-black tab-button gap-2" title="Government">
-                        <img class="serve-tab-image" src="<?php echo get_template_directory_uri(); ?>/images/Government_Icon.svg" />
-                        <p class="mb-0 mt-1">Government</p>
-                    </div>
-                    <div class="text-black tab-button gap-2" title="Banks">
-                        <img class="serve-tab-image" src="<?php echo get_template_directory_uri(); ?>/images/Bank_Cards_Icon.svg" />
-                        <p class="mb-0 mt-1">Banks</p>
-                    </div>
-                    <div class="text-black tab-button gap-2" title="Industries">
-                        <img class="serve-tab-image" src="<?php echo get_template_directory_uri(); ?>/images/Industries_Icon.svg" />
-                        <p class="mb-0 mt-1">Industries</p>
-                    </div>
-                    <div class="text-black tab-button gap-2" title="Corporate">
-                        <img class="serve-tab-image" src="<?php echo get_template_directory_uri(); ?>/images/Corporate_Icon.svg" />
-                        <p class="mb-0 mt-1">Corporate</p>
-                    </div>
+
+                    <?php
+                    $who_serve_posts_arr = [
+                        'post_type' => 'who_we_serve',
+                        'posts_per_page' => -1,
+                        'order_by' => 'date',
+                        'order' =>  'ASC',
+                    ];
+                    $who_serve_fetch_query = new WP_Query($who_serve_posts_arr);
+
+                    if ($who_serve_fetch_query->have_posts()):
+                        while ($who_serve_fetch_query->have_posts()): $who_serve_fetch_query->the_post();
+                            $safe_title = sanitize_title(get_the_title());
+                    ?>
+                            <div class="text-black tab-button gap-2 " title="<?php echo $safe_title ?>">
+                                <img class="serve-tab-image" src="<?php echo get_field('listing_icon')['url'] ?>" />
+                                <p class="mb-0 mt-1"><?php echo the_title(); ?></p>
+                            </div>
+                        <?php
+                        endwhile;
+                        wp_reset_postdata(); // very important to reset!
+                    else:
+                        ?>
+
+                    <?php
+                    endif;
+                    ?>
+
                 </div>
 
-                <a href="#"
-                    class="cta-btn btn text-black text-uppercase text-decoration-none d-flex align-items-center gap-2 mt-5">
-                    <span class="arrow-text text-red fw-semibold">View All</span>
+                <a href="<?php echo get_field('who_we_serve_view_all_url') ?>" class="cta-btn btn text-black text-uppercase text-decoration-none d-flex align-items-center gap-2 mt-5">
+                    <span class="arrow-text text-red fw-semibold"><?php echo get_field('who_we_serve_view_all_txt') ?></span>
                     <img src="<?php echo get_template_directory_uri(); ?>/images/Chevron_Red_Right_Arrow.svg" class="arrow-icon" />
                 </a>
+
             </div>
+
         </div>
 
     </div>
-    </div>
 
 </section>
-
-
 
 
 

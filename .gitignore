@@ -3,4 +3,7 @@
 /wp-content/uploads
 /wp-content/ai1wm-backups
 /wp-content/plugins
-
+/wp-content/themes/cms/images
+images/
+license.txt
+readme.html

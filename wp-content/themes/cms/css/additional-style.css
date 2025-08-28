@@ -72,3 +72,8 @@
     object-fit: cover;
     filter: none;
 } */
+
+
+.mainDiv:first-child {
+    display: block;
+}

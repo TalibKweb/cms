@@ -102,8 +102,6 @@
                     <h6 class="footerTitle"><?php echo the_field('prods_title', 'option'); ?></h6>
                 <?php endif; ?>
 
-
-
                 <ul class="footer-list list-unstyled text-white">
 
                     <?php
@@ -127,8 +125,6 @@
                         endwhile;
                     endif;
                     ?>
-
-
 
                 </ul>
 
@@ -228,9 +224,11 @@
             },
         },
 
-
-
     });
+
+    $(document).ready(function() {
+        $('.tab-button:first').addClass('active');
+    })
 
     $('.tab-button').on('click', function() {
         $(this).siblings('.tab-button').removeClass('active');

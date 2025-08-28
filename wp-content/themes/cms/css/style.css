@@ -363,6 +363,9 @@ a {
     cursor: pointer;
 }
 
+.footer-list li a {
+    color: inherit;
+}
 
 .footer-list li:not(:last-child) {
     margin-bottom: 0.5rem;
